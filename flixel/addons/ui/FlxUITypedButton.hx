@@ -58,7 +58,7 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 	/**
 	 * Set to value other than -1 to make a toggle button group with only one toggled(down) possible
 	 */
-	public var toggleGroup(default, set):Int = 1;
+	public var toggleGroup(default, set):Int = -1;
 
 	public function set_toggleGroup(g:Int):Int
 	{
