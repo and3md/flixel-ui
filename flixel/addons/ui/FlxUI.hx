@@ -4313,6 +4313,12 @@ class FlxUI extends FlxUIGroup implements IEventGetter
 					addToCleanup(key);
 				}
 			}
+
+			if (isToggle)
+			{
+				fuitb.allowAllUp = U.xml_bool(data.x, "allow_all_up", false);
+				fuitb.toggleGroup = U.xml_i(data.x, "toggle_group", -1);
+			}
 		}
 
 		return fb;
