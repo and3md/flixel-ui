@@ -1205,9 +1205,8 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 	{
 		if (has_toggle)
 		{
-			if (toggleGroup != 0)
+			if (toggleGroup != -1)
 			{
-
 				if (toggled)
 				{
 					if (allowAllUp == true)
