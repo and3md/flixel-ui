@@ -4318,6 +4318,7 @@ class FlxUI extends FlxUIGroup implements IEventGetter
 			{
 				fuitb.allowAllUp = U.xml_bool(data.x, "allow_all_up", false);
 				fuitb.toggleGroup = U.xml_i(data.x, "toggle_group", -1);
+				fuitb.toggled = U.xml_bool(data.x, "toggled", false);
 			}
 		}
 
