@@ -46,13 +46,58 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 	public var tile:Int = FlxUI9SliceSprite.TILE_NONE;
 
 	public var has_toggle:Bool = false;
-	public var toggled(default, set):Bool = false;
+	public var toggled(get, set):Bool;
+	// we need _toggled variable because we need a way to set it withoiut setter 
+	// when we remove toggled from other buttons with the same toggleGroup 
+	var _toggled: Bool = false;
+
+	public function get_toggled(): Bool {
+		return _toggled;
+	}
 
 	public function set_toggled(b:Bool):Bool
 	{
-		toggled = b;
+		if (_toggled == b)
+			return b;
+
+		if (toggleGroup != -1)
+		{
+			if (_toggled)
+			{
+				if (allowAllUp == true)
+				{
+					_toggled = false;
+				}
+			}
+			else
+			{
+				// remove toggled from other buttons from this toggleGroup
+				if (container != null)
+				{
+					for (member in container.members)
+					{
+						if (Std.isOfType(member, FlxUITypedButton))
+						{
+							if (member == this)
+								continue;
+							var button:FlxUITypedButton<FlxSprite> = cast member;
+							if (button.toggleGroup == this.toggleGroup && button._toggled == true)
+							{
+								button._toggled = false;
+								button.updateStatusAnimation();
+							}
+						}
+					}
+				}
+				_toggled = true;
+			}
+		}
+		else
+		{
+			_toggled = b;
+		}
 		updateStatusAnimation();
-		return toggled;
+		return _toggled;
 	}
 
 	/**
@@ -1205,41 +1250,7 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 	{
 		if (has_toggle)
 		{
-			if (toggleGroup != -1)
-			{
-				if (toggled)
-				{
-					if (allowAllUp == true)
-					{
-						toggled = false;
-					}
-				}
-				else
-				{
-					// remove toggled from other buttons from this toggleGroup
-					if (container != null)
-					{
-						for (member in container.members)
-						{
-							if (Std.isOfType(member, FlxUITypedButton))
-							{
-								if (member == this)
-									continue;
-								var button:FlxUITypedButton<FlxSprite> = cast member;
-								if (button.toggleGroup == this.toggleGroup && button.toggled == true)
-								{
-									button.toggled = false;
-								}
-							}
-						}
-					}
-					toggled = true;
-				}
-			}
-			else
-			{
-				toggled = !toggled;
-			}
+			toggled = !toggled;
 		}
 
 		super.onUpHandler();

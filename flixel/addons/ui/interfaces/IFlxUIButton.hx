@@ -38,7 +38,7 @@ interface IFlxUIButton extends IFlxUIWidget extends IHasParams extends IFlxDestr
 	public var resize_point:FlxPoint;
 
 	public var has_toggle:Bool;
-	public var toggled(default, set):Bool;
+	public var toggled(get, set):Bool;
 
 	public var toggle_label(default, set):FlxSprite;
 
