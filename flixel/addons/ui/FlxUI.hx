@@ -2246,7 +2246,10 @@ class FlxUI extends FlxUIGroup implements IEventGetter
 		if ((thing is IResizable))
 		{
 			var ir:IResizable = cast thing;
-			if (new_width != -1 || new_height != -1)
+			// support for min_size, exact_size, max_size in change tag
+			var bounds = calcMaxMinSize(data);
+
+			if (new_width != -1 || new_height != -1 || bounds != null )
 			{
 				if (new_width == -1)
 				{
@@ -2256,7 +2259,37 @@ class FlxUI extends FlxUIGroup implements IEventGetter
 				{
 					new_height = ir.height;
 				}
-				ir.resize(new_width, new_height);
+				if (bounds != null)
+				{
+					if (new_width != -1)
+					{
+						if (new_width < bounds.min_width)
+						{
+							new_width = bounds.min_width;
+						}
+						if (new_width > bounds.max_width)
+						{
+							new_width = bounds.max_width;
+						}
+						bounds.min_width = bounds.max_width = new_width;
+					}
+					if (new_height != -1)
+					{
+						if (new_height < bounds.min_height)
+						{
+							new_height = bounds.min_height;
+						}
+						if (new_height > bounds.max_height)
+						{
+							new_height = bounds.max_height;
+						}
+						bounds.min_height = bounds.max_height = new_height;
+					}
+
+					_resizeThing(cast(thing, IResizable), bounds);
+				}			
+				else
+					ir.resize(new_width, new_height);
 			}
 		}
 
