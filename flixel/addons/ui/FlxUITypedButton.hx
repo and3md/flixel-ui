@@ -55,6 +55,23 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 		return toggled;
 	}
 
+	/**
+	 * Set to value other than -1 to make a toggle button group with only one toggled(down) possible
+	 */
+	public var toggleGroup(default, set):Int = 1;
+
+	public function set_toggleGroup(g:Int):Int
+	{
+		toggleGroup = g;
+
+		return toggleGroup;
+	}
+
+	/**
+	 * When toggleGroup is other than -1 should be possible to make all button up in group.
+	 */
+	public var allowAllUp: Bool = false;
+
 	public var broadcastToFlxUI:Bool = true;
 
 	private var inputOver:FlxInput<Int>;
@@ -1188,7 +1205,43 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 	{
 		if (has_toggle)
 		{
-			toggled = !toggled;
+			if (toggleGroup != 0)
+			{
+
+				if (toggled)
+				{
+					if (allowAllUp == true)
+					{
+						toggled = false;
+					}
+				}
+				else
+				{
+					toggled = true;
+					// remove toggled from other buttons from this toggleGroup
+					if (container != null)
+					{
+						for (member in container.members) {
+							{
+								if (Std.isOfType(member, FlxUITypedButton))
+								{
+									if (member == this)
+										continue;
+									var button: FlxUITypedButton<FlxSprite> = cast member;
+									if (button.toggleGroup == this.toggleGroup && button.toggled == true)
+									{
+										button.toggled = false;
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+			else
+			{
+				toggled = !toggled;
+			}
 		}
 
 		super.onUpHandler();
