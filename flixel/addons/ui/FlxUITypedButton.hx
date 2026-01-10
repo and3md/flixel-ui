@@ -1216,7 +1216,6 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 				}
 				else
 				{
-					toggled = true;
 					// remove toggled from other buttons from this toggleGroup
 					if (container != null)
 					{
@@ -1234,6 +1233,7 @@ class FlxUITypedButton<T:FlxSprite> extends FlxTypedButton<T> implements IFlxUIB
 							}
 						}
 					}
+					toggled = true;
 				}
 			}
 			else
